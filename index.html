@@ -5,10 +5,15 @@
     <title>Raphael D YR9 Digital VR Project</title>
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
     <script src="https://unpkg.com/aframe-environment-component/dist/aframe-environment-component.min.js"></script>
+    <script src="script.js"></script>
 </head>
 <!-- Main body of the website goes below -->
 <body>
 <a-scene>
+  <a-assets>
+ <img id="art1" src="images/nameOfImage" preload="auto">
+ <img id="frame" src="images/frame" preload="auto">
+</a-assets>
    <a-entity environment="preset: japan; dressingAmount: 50; dressing: trees; groundColor: #7CFC00; groundTexture: walkernoise; grid: none; lightPosition: 0 10 0; lightColor: #FFFFFF; fog: 0.5; shadow: true"></a-entity>
 
 <a-plane id="frame1" position="0 1.696 -4.797" rotation="0 0 0" scale="3 3 0.2" src="#frame">
@@ -24,10 +29,7 @@
         </a-entity>
     </a-plane>
 
-<a-assets>
- <img id="art1" src="images/nameOfImage" preload="auto">
- <img id="frame" src="images/frame" preload="auto">
-</a-assets>
+
 
 <a-cylinder id="floor" position="0 0 0" radius="7.5" color="blue" height="0.1"></a-cylinder>
 
@@ -51,48 +53,11 @@
 
 <a-box id="roof_left" position="-2.599 4.321 -0.017" rotation="28.433 -90 0" scale="10.931 0.20 6.130" color="silver"></a-box>
 
+<!-- 3D Object from Tinkercad -->
+<a-obj-model id="3dModel1" src="images/tinker.obj" mtl="images/obj.mtl" position="0 0 0" rotation="-90 0 0" scale="1 1 1"></a-obj-model>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ <a-box id="plinth" position="2.785 1.016 -3.403" scale=".5  2 .5" color="silver"></a-box>
 
 
 
@@ -115,83 +80,6 @@
 <!-- Allows clicking with the mouse -->
 <a-entity cursor="rayOrigin: mouse"></a-entity>
 
-
-AFRAME.registerComponent('videoplayer', {
-  init: function () {
-    let videosource = document.querySelector('#videoclip');
-    let videoplay = () => {
-      videosource.play();
-    }
-    this.el.addEventListener('click', videoplay);
-  }
-});
-
-AFRAME.registerComponent('videopauser', {
-  init: function () {
-    let videosource = document.querySelector('#videoclip');
-    let videopause = () => {
-      videosource.pause();
-    }
-    this.el.addEventListener('click', videopause);
-  }
-});
-
-
-<script src="script.js"></script>
-
-<script src="main.js"></script>
-
-
-
-
-
-
-
-<!-- 3D Object from Tinkercad -->
-<a-obj-model id="3dModel1" src="images/tinker.obj" mtl="images/obj.mtl" position="0 0 0" rotation="-90 0 0" scale="1 1 1"></a-obj-model>
-
-scale="0.05 0.05 0.05"
-
- <a-box id="plinth" position="2.785 1.016 -3.403" scale=".5  2 .5" color="silver"></a-box>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<
-
-
-
-
-
-
-
-
-
-
-
-
-
-</a-assets>
 
 
 </a-scene>
